@@ -41,7 +41,7 @@ and hazards are in `.claude/rules/www-authentik-rules.md`.
 | Commits, `Changes`, card → done, pre-release audit | `www-authentik-release-manager` |
 | Write/maintain POD | `www-authentik-doc-writer` |
 
-The agents carry their skills via `briefing.skills` (see `.claude/agents/`); the main
+The agents carry their skills via `skills:` (see `.claude/agents/`); the main
 agent delegates rather than loading them. Skill sources live under `.claude/skills/`.
 
 ## Commands

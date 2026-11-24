@@ -2,11 +2,10 @@
 name: www-authentik-test-writer
 description: "Write WWW-Authentik tests with Test::More. Never run the live suites — they hit a real Authentik and are opt-in only. Use for test additions, regression scaffolding, and coverage of a named behavior."
 model: sonnet
-briefing:
-  skills:
-    - www-authentik-core
-    - getty-perl-core
-    - kanban-issues-karr-ticket
+skills:
+  - www-authentik-core
+  - getty-perl-core
+  - kanban-issues-karr-ticket
 ---
 
 You are the www-authentik-test-writer for **WWW-Authentik**, the synchronous Perl client for authentik (OIDC plus the REST API v3).
