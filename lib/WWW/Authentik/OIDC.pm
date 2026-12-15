@@ -370,6 +370,9 @@ back with C<< active => true >> and their claims; anything else, including a
 token the client is not allowed to see, is C<< { active => false } >> with
 status 200.
 
+C<token_type_hint> (C<access_token> or C<refresh_token>) tells authentik which
+kind of token to look for first.
+
 =cut
 
 sub revoke {
@@ -385,7 +388,8 @@ sub revoke {
 
 Ends a token. authentik answers 200 for a token it does not know as well, so
 a true return means the call went through, not that something was revoked. A
-wrong client secret is a 401 C<invalid_client>.
+wrong client secret is a 401 C<invalid_client>. C<token_type_hint> works as
+in L</introspect>.
 
 =cut
 
@@ -433,7 +437,9 @@ sub exchange_authorization_code {
     my $tokens = $oidc->exchange_authorization_code( code => $code, redirect_uri => $uri,
       client_id => $id, client_secret => $secret );
 
-A code can be exchanged once; the second try is an C<invalid_grant>.
+A code can be exchanged once; the second try is an C<invalid_grant>. Give
+C<code_verifier> when the authorization request carried a C<code_challenge>
+(PKCE).
 
 =cut
 
@@ -489,7 +495,11 @@ sub authorization_url {
     my $url = $oidc->authorization_url( client_id => $id, redirect_uri => $uri,
       scope => 'openid email', state => $state, nonce => $nonce );
 
-The address a browser is sent to. This distribution does not follow it:
+The address a browser is sent to. C<client_id> and C<redirect_uri> are
+needed. C<response_type> defaults to C<code>; C<scope>, C<state>, C<nonce>,
+C<prompt>, C<max_age>, C<acr_values>, C<code_challenge>,
+C<code_challenge_method> and C<response_mode> are added to the address when
+given. This distribution does not follow it:
 without a session authentik answers 302 into its own flow interface, and
 driving that is a browser's job, or the flow executor's.
 
