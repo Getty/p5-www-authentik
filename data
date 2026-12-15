@@ -1,0 +1,13 @@
+---
+class: standard
+created: 2026-12-15T07:54:13Z
+id: 9
+priority: low
+status: backlog
+tags:
+- review
+title: _paged ends silently on JSON that is not a hash
+updated: 2026-12-15T07:54:13Z
+---
+
+API.pm _paged: "last unless ref $data eq HASH" ends the walk without an error when authentik (or a proxy) answers JSON that is no object, so a list looks short or empty. Found in the k8 review; not part of that round.
