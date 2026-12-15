@@ -150,6 +150,9 @@ sub same {
   # stored is exactly the trimmed form of what was asked for. Values inside
   # `attributes` keep their whitespace, and there a difference is still a
   # difference.
+  # s///r is why the distribution asks for perl 5.014: it is the first perl
+  # that has it. The minimum is the hub's choice, taken from this code and from
+  # a green run of the suite in perl:5.14.4, not a requirement of the maintainer.
   return 1 if "$have" eq ( "$want" =~ s/\A\s+//r =~ s/\s+\z//r );
   return 0;
 }

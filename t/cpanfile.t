@@ -13,7 +13,7 @@ my $cpanfile = File::Spec->catfile( $root, 'cpanfile' );
 plan skip_all => 'cpanfile is not part of the distribution' unless -f $cpanfile;
 
 # the prerequisites of the cpanfile, per phase
-my ( %runtime, %test, %develop );
+my ( %runtime, %test );
 {
   open my $fh, '<', $cpanfile or die "cannot read $cpanfile: $!";
   my $phase = 'runtime';
@@ -21,7 +21,6 @@ my ( %runtime, %test, %develop );
     $phase = $1 if $line =~ /^\s*on\s+(\w+)\s*=>/;
     next unless $line =~ /^\s*requires\s+'([^']+)'/;
     if    ( $phase eq 'test' )    { $test{$1}    = 1 }
-    elsif ( $phase eq 'develop' ) { $develop{$1} = 1 }
     else                          { $runtime{$1} = 1 }
   }
   close $fh;
@@ -43,8 +42,9 @@ my %skip = map { $_ => 1 } qw(
   Scalar::Util Test::More lib overload parent strict utf8 warnings
 );
 
-# the files of the distribution, with the phase they belong to: the tests
-# that the author needs for a release are a develop phase thing
+# the files of the distribution, with the phase they belong to. The author and
+# release tests are written by the plugin bundle at build time, and the bundle
+# declares what they need, so they are left out here
 my @files;
 for my $dir (qw( lib t )) {
   my $path = File::Spec->catdir( $root, $dir );
@@ -54,7 +54,8 @@ for my $dir (qw( lib t )) {
         wanted   => sub {
           return unless -f $_ && /\.(?:pm|t)\z/;
           my $file = $File::Find::name;
-          my $phase = $dir eq 'lib' ? 'runtime' : $file =~ m{/(?:author|release)-} ? 'develop' : 'test';
+          return if $file =~ m{/(?:author|release)-};
+          my $phase = $dir eq 'lib' ? 'runtime' : 'test';
           push @files, [ $file, $phase ];
         },
     },
@@ -63,7 +64,7 @@ for my $dir (qw( lib t )) {
 }
 
 # the modules the code loads, per phase
-my %used = ( runtime => {}, test => {}, develop => {} );
+my %used = ( runtime => {}, test => {} );
 for my $file ( sort { $a->[0] cmp $b->[0] } @files ) {
   open my $fh, '<', $file->[0] or die "cannot read $file->[0]: $!";
   my $in_pod = 0;
@@ -88,11 +89,6 @@ for my $module ( sort keys %{ $used{runtime} } ) {
 for my $module ( sort keys %{ $used{test} } ) {
   my $name = $carries{$module} // $module;
   ok( $runtime{$name} || $test{$name}, "$module is a declared prerequisite for the tests" );
-}
-
-for my $module ( sort keys %{ $used{develop} } ) {
-  my $name = $carries{$module} // $module;
-  ok( $runtime{$name} || $test{$name} || $develop{$name}, "$module is a declared prerequisite for the author tests" );
 }
 
 # the transport for https is not loaded by name, but without it every request
