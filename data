@@ -1,0 +1,13 @@
+---
+class: standard
+created: 2026-12-15T07:54:26Z
+id: 11
+priority: low
+status: backlog
+tags:
+- review
+title: get_user(undef) and set_password($pk, undef) check no arguments
+updated: 2026-12-15T07:54:26Z
+---
+
+get_user with undef builds a path to /core/users// and set_password sends password undef. Add need-checks like find_*. Found in the k8 review; not part of that round.
