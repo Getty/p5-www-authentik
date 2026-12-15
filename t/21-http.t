@@ -29,6 +29,16 @@ subtest 'a 2xx that is not JSON' => sub {
   unlike( text_of($error), qr/\Qfake-api-token\E/, 'and never the token' );
 };
 
+subtest 'a 2xx page is cut to 500 characters in the body' => sub {
+  my $long = '<html>'.( 'x' x 2000 ).'</html>';
+  $fake->answer( qr{/api/v3/core/users/\z}, 200, $long );
+
+  my $error = error_of { $api->list_users };
+  isa_ok( $error, 'WWW::Authentik::Error::API', 'a long page is an error' );
+  ok( length $error->body <= 503, 'and the body stops at 500 characters (and the dots)' )
+    or diag( 'body is '.length( $error->body ).' characters' );
+};
+
 subtest 'ensure_user does not create a user behind a page' => sub {
   $fake->answer( qr{/api/v3/core/users/\z}, 200, $html );
 

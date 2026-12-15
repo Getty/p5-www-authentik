@@ -106,7 +106,7 @@ sub read_response {
         .( length $snippet ? ' - '.$snippet : '' ),
       http_status => $response->code,
       api_message => ( length $snippet ? $snippet : undef ),
-      body        => ( length $content ? $content : undef ),
+      body        => ( length $content ? ( length $content > 500 ? substr( $content, 0, 500 ).'...' : $content ) : undef ),
     );
   }
   # authentik answers 302 at the authorize endpoint and between the stages of

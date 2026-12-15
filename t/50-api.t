@@ -67,6 +67,7 @@ subtest 'users' => sub {
   is( $api->find_user('alice')->{pk}, $user->{pk}, 'find_user' );
   is( $api->find_user('Alice'), undef, 'which is case sensitive, the way authentik stores names' );
   is( $api->find_user('nobody'), undef, 'and finds nothing when there is nothing' );
+  is( scalar( () = $api->find_user('nobody') ), 0, 'and in list context returns an empty list, not (undef)' );
   is( $api->get_user( $user->{pk} )->{username}, 'alice', 'get_user' );
   ok( error_of { $api->get_user(999999) }->is_not_found, 'and 404 for an unknown pk' );
 
