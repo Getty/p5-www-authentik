@@ -33,12 +33,14 @@ authentik's REST API v3 for the whole instance. There is no realm; what a
 call reaches is decided by the API token.
 
 The basic methods are one endpoint each. C<get_*> and C<find_*> return the
-representation as a hash (C<find_*> returns nothing when there is no match),
+representation as a hash (C<find_*> returns nothing when there is no match: undef
+in scalar context and an empty list in list context),
 C<list_*> an array reference with every match, C<create_*> and C<update_*> the
 representation authentik answered with, and C<delete_*> true.
 
 A C<list_*> walks authentik's pagination for you, asking for L</page_size>
-objects at a time and following C<pagination.next> until it is 0. It stops
+objects at a time and following C<pagination.next> until it is 0. Give
+C<< page_size => $n >> to one call to set the size for that call alone. It stops
 when a page comes round a second time, so an answer whose C<next> points
 backwards ends the walk instead of running for ever.
 
@@ -227,7 +229,8 @@ sub _missing {
 sub _find_one {
   my ( $self, $list, $key, $value ) = @_;
   my ( $found ) = grep { defined $_->{$key} && $_->{$key} eq $value } @$list;
-  return $found;
+  return $found if $found;
+  return;
 }
 
 # a finder called with nothing would otherwise fetch every object and compare
@@ -308,6 +311,7 @@ sub list_authenticators {
 =method list_users
 
     my $users = $api->list_users( type => 'internal' );
+    my $users = $api->list_users( type => 'internal', page_size => 20 );
 
 =method find_user
 
@@ -341,6 +345,10 @@ flow.
 Creates a user of type C<service_account> together with an app-password
 token. That token is the C<password> for
 L<WWW::Authentik::OIDC/client_credentials_token> with a username.
+
+C<create_group> (default false) makes authentik create a group named like the
+account and put the account into it. C<expiring> is sent to authentik as
+given, and only when it is given; left out, authentik's own default applies.
 
 =method list_authenticators
 
@@ -983,7 +991,7 @@ nothing matches.
 
 C<scopes> is the one field with no counterpart in authentik: a list of scope
 names that becomes C<property_mappings>. Giving C<scopes> together with
-C<property_mappings> is a validation error.
+C<property_mappings> or with C<property_mapping_names> is a validation error.
 
 =cut
 
@@ -1135,8 +1143,8 @@ sub ensure_binding {
     WWW::Authentik::Error::Validation->throw( message => 'ensure_binding needs '.$_ ) unless defined $arg{$_};
   }
   my %wanted = %arg;
-  my $flow   = eval { $self->_flow_pk( delete $wanted{flow} ) }
-    or WWW::Authentik::Error::Validation->throw( message => 'ensure_binding: no flow "'.$arg{flow}.'"' );
+  # _flow_pk names a missing flow itself and lets every other failure through
+  my $flow   = $self->_flow_pk( delete $wanted{flow} );
   my $stage  = $wanted{stage};
   unless ( $stage =~ $UUID ) {
     my $found = $self->find_stage($stage)

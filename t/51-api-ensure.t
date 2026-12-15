@@ -176,6 +176,13 @@ subtest 'ensure_binding' => sub {
     qr/no stage "no-such-stage"/, 'an unknown stage' );
   isa_ok( error_of { $api->ensure_binding( flow => 'probe-flow', stage => 'probe-password' ) },
     'WWW::Authentik::Error::Validation', 'without an order' );
+
+  # a refused token is a refused token, not a missing flow
+  my $refused = WWW::Authentik->new( base_url => $fake->base, token => 'not-the-token', ua => $fake )->api;
+  my $error = error_of { $refused->ensure_binding( flow => 'probe-flow', stage => 'probe-password', order => 10 ) };
+  isa_ok( $error, 'WWW::Authentik::Error::API', 'a 403 while looking up the flow' );
+  is( $error ? $error->http_status : undef, 403, 'keeps its status' );
+  unlike( "$error", qr/no flow/, 'and is not reported as a missing flow' );
 };
 
 subtest 'ensure_token' => sub {
