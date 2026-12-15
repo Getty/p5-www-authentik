@@ -4,18 +4,26 @@ Revision history for WWW-Authentik
     - The token endpoint is checked: a redirect or an answer without a token
       is an error that names the status, the method and the path
     - An answer that is not JSON is an error that names the status, the
-      method, the path and a snippet of the body
+      method, the path and a snippet of the body; the body kept on the error
+      stops at 500 characters
     - The JWKS answer is checked before it is cached: an answer that carries
-      no keys is an error that names the status, the method and the path,
-      and a token is no longer rejected because of it
-    - The declared prerequisites are checked by a test that reads the
-      cpanfile
-    - Types::Standard is a declared prerequisite: the code uses it, and a
-      fresh install failed without it
-    - Test::Pod is a declared prerequisite for the author tests
+      no keys is an error that names the status, the method and the path, and
+      verify_token passes that error on instead of rejecting the token
+    - Types::Standard is a declared prerequisite
+    - The minimum perl is 5.014
     - WWW::Authentik::API::call throws WWW::Authentik::Error::API for a 3xx
-      answer, naming the Location, instead of returning an empty result; lists
-      and ensure_* no longer pretend success behind a redirecting base_url
+      answer, naming the Location; lists and ensure_* report a redirecting
+      base_url as an error
+    - The public option call( ..., raw => 1 ) takes the body as it is, for
+      answers that are not JSON, such as the flow export
+    - ensure_binding passes every error of the flow lookup on as it is: a
+      refused token, a network failure and a 5xx keep their own class and
+      message, and only a flow that does not exist is named as missing
+    - The find_* methods return an empty list in list context when nothing
+      matches
+    - The POD names the options of create_service_account, authorization_url,
+      introspect, revoke, exchange_authorization_code and of every list_*
+      (page_size), and says which Error::Validation cases arise after a read
 
 0.001     2026-10-04 18:04:50Z
     - Facade WWW::Authentik for an instance and, optionally, one application
