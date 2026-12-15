@@ -1,0 +1,13 @@
+---
+class: standard
+created: 2026-12-15T07:54:19Z
+id: 10
+priority: low
+status: backlog
+tags:
+- review
+title: _detail dies with "Died" on an empty false answer
+updated: 2026-12-15T07:54:19Z
+---
+
+API.pm _detail: eval { _data } returns a false value, then _missing($@) is called with an empty $@ and dies with "Died". Found in the k8 review; not part of that round.
