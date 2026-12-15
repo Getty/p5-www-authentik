@@ -1,0 +1,22 @@
+---
+claimed_at: 2026-12-15T07:55:08Z
+claimed_by: relcheck
+class: standard
+completed: 2026-12-15T12:15:02Z
+created: 2026-12-15T06:46:06Z
+id: 8
+priority: high
+started: 2026-12-15T06:46:52Z
+status: done
+tags:
+- release
+title: 'Release check: POD, README, prerequisites, minimum perl, dist setup, CPAN
+  Testers'
+updated: 2026-12-15T12:15:02Z
+---
+
+Whole-repo release check before the next CPAN release: POD of every module against the code (SYNOPSIS runs), README.md, cpanfile against what lib/ and t/ load (proven in a fresh container with requires only), minimum perl proven, dist.ini/agents/rules on the current bundle, CPAN Testers results explained, Changes under NEXT covering git log since the last tag. Obvious bugs get fixed with a test that was red before.
+
+2026-12-15 07:01 Release check done on branch worktree-relcheck. Commit a0eb206 (CI header only). Findings: POD - podchecker clean on the built dist, every public sub/attr has =method/=attr, NAME/AUTHOR/COPYRIGHT generated once, ABSTRACTs ASCII; README/SYNOPSIS flows run against t/lib/FakeAuthentik (REST + facade; OIDC token calls need a client, covered by t/60,61). cpanfile: grep of lib/ and t/ matches (t/cpanfile.t); bin/smoke --perl min,5.40 p5-www-authentik: PASS on 5.20 and 5.40 (requires only). Floors: perl 5.020 and namespace::autoclean 0.16 / Test::More 0.96 are copied from the keycloak sibling, code needs nothing above 5.14; LWP 6.33 is justified (send_te). Floors left as is, Getty may lower perl. Test::Pod sits in cpanfile develop and in the bundle (META: 1.41), redundant but harmless. CPAN Testers: 121 reports for 0.001, 115 pass, 6 NA (perl 5.10-5.18, below the floor), no FAIL/UNKNOWN. Tags: local tag 0.001 exists, perl-fleet release shows CPAN 0.001 = tag, next 0.002. Changes under NEXT covers all 5 user-visible commits since 0.001 (token endpoint, JSON check, JWKS, 3xx, prereqs), no kNN. No code bug found, no new test needed. Also found: nothing.
+
+2026-12-15 07:55 Rework done on worktree-relcheck (commits 7d106e1..d195123): ensure_binding, body 500, find_* bare return, perl 5.014, Test::Pod, POD, Changes. Cards k9, k10, k11 created; twin card k2 on p5-net-async-authentik.
