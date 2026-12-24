@@ -1,0 +1,19 @@
+---
+class: standard
+completed: 2026-12-24T07:55:55Z
+created: 2026-12-15T07:54:13Z
+id: 9
+priority: low
+started: 2026-12-24T07:11:41Z
+status: done
+tags:
+- review
+title: _paged ends silently on JSON that is not a hash
+updated: 2026-12-24T07:55:55Z
+---
+
+API.pm _paged: "last unless ref $data eq HASH" ends the walk without an error when authentik (or a proxy) answers JSON that is no object, so a list looks short or empty. Found in the k8 review; not part of that round.
+
+Uncommitted in worktree .claude/worktrees/nacht (branch nacht-2026-12-24). A list answer that is no object or has no results array is an Error::API (t/53). Suite and dzil test --all green. Also there: redirect errors name only the target origin, quoted answers are redacted (t/50, t/61, t/55). Async twin: Net::Async::Authentik card 2, same worktree name.
+
+Review rework done, uncommitted in the same worktree: short secrets only where free, userinfo redirect and no redirects for requests with secrets, ensure_* checks before the first request, more secret field names (not checked against the API schema), client_id before discovery, stricter redirect origin, non-object list elements and get_* answers are Error::API. t/56; suite green.
