@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-24T16:42:11Z
+created: 2026-12-24T07:56:21Z
+id: 13
+priority: medium
+started: 2026-12-24T15:05:09Z
+status: done
+title: 'OIDC: treat discovery and JWKS answers like every other answer'
+updated: 2026-12-24T16:42:11Z
+---
+
+With an injected client, discovery and JWKS requests still follow redirects, all other requests do not. Make a 3xx an error there too, and compare the origin of the endpoints with base_url. First find out whether authentik behind a proxy answers with other origins for good reason. The same in Net::Async::Authentik.
+
+Built on branch nacht-2026-12-24 (both dists), uncommitted: no request follows a redirect, 3xx at discovery/JWKS is Error::API. Origin comparison not built: authentik builds endpoint URLs from the Host it sees, so a proxy rewriting Host could make a valid setup differ (read from source 2026.8.3, not measured).
