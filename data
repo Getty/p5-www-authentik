@@ -1,0 +1,17 @@
+---
+class: standard
+completed: 2026-12-24T16:42:18Z
+created: 2026-12-24T07:56:27Z
+id: 14
+priority: medium
+started: 2026-12-24T15:05:15Z
+status: done
+title: 'ErrorText: replace the whole field name before its parts, long values everywhere'
+updated: 2026-12-24T16:42:18Z
+---
+
+redact_field compares only the parts between dots, redact_identifier wants free edges for long values too. Replace the whole name first, then the parts; use free edges only for short values. Test both, also for Net::Async::Authentik. Check the list of field names against the authentik API schema.
+
+Built on branch nacht-2026-12-24, uncommitted: whole field name then parts, long values everywhere, overlapping matches replaced together, secret field names extended from the 2026.8.3 schema. Changed test claim in t/56: a long device code also redacts inside authorization_pending. Details in the hub report report-authentik-2.md.
+
+Rework after review: redaction is now linear in the number of hits (1 MB cases about 1.5 s, one with 2 MB of bytes 2.7 s), kubeconfig, webhook_url and user_auth added. Compared with d1d4425 by random input: nothing newly readable. prove -lr t: sync 467, async 563 PASS, live skipped. Uncommitted.
