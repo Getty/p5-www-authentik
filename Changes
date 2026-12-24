@@ -1,6 +1,9 @@
 Revision history for WWW-Authentik
 
 {{$NEXT}}
+    - Requires Crypt::JWT 0.030: releases before 0.029 reject every token,
+      because they take no string for the iss check, and 0.029 rejects every
+      PS256, PS384 and PS512 token
     - The token endpoint is checked: a redirect or an answer without a token
       is an error that names the status, the method and the path
     - An answer that is not JSON is an error that names the status, the
