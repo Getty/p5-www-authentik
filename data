@@ -1,0 +1,22 @@
+---
+class: standard
+completed: 2026-12-24T17:29:28Z
+created: 2026-12-24T16:42:23Z
+id: 17
+priority: medium
+started: 2026-12-24T16:43:13Z
+status: done
+title: 'Role::HTTP: flatten nested field errors in linear time'
+updated: 2026-12-24T17:29:28Z
+---
+
+flatten_field_errors builds its result with `%flat = ( %flat, ... )`, which copies everything at each step. With nested field errors the time grows with the square of their number: 2.7 s for 2500, 10.2 s for 5000, 49.6 s for 10000 entries (200 kB body). Flat answers are linear (4.2 s for 10000).
+
+- Collect into one hash instead.
+- Limit how many field errors go into a message: each one is redacted on its own. Say in the message that more were left out.
+
+Net::Async::Authentik uses the same code. Done when: a test compares the time of two sizes and is red before; it must not depend on the speed of the machine.
+
+Built on nacht-2026-12-24, uncommitted: one shared hash for flattening, redaction forms worked out once, message names 20 fields and counts the rest, field_errors complete. 20000 entries: 0.7 s flat, 1.1 s nested. prove -lr t: sync 475, async 571 PASS, live skipped.
+
+2026-12-24 17:21 Rework together with k16, uncommitted: message lengths bounded (field name 100, message 2000 chars, marked with ...), non_field_errors first, null field message is an empty string without warning, long key prefixes under 1 s (before up to 36 s). field_errors stay complete.
