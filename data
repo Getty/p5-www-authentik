@@ -1,0 +1,23 @@
+---
+class: standard
+completed: 2026-12-24T17:29:20Z
+created: 2026-12-24T16:06:28Z
+id: 16
+priority: low
+started: 2026-12-24T16:43:07Z
+status: done
+title: 'Lists: empty string filters, repeated pages, array reference filters'
+updated: 2026-12-24T17:29:20Z
+---
+
+Read from the code during a review, the first two not measured against a server; the same in Net::Async::Authentik.
+
+- An empty string as a list filter (list_users(username => "")) is sent and probably lists everything. An undefined filter is refused since k12.
+- When `next` points to a page that was already fetched, the list ends without a sign and is incomplete.
+- An array reference as a filter value is sent as ARRAY(0x...).
+
+Check against the API schema which filters take an empty string or several values for good reason before refusing them.
+
+Built on nacht-2026-12-24, uncommitted: empty string refused where the filter would not filter, array refs as repeated parameter for the multi-value filters, other refs refused, repeated next page is Error::API. Empty string still sent for switches, for_user, ordering and multi-value filters. Read from schema and source 2026.8.3, not measured against a server. Changed test claims in t/50 and t/70.
+
+Rework: list_authenticators refuses references (an empty list listed everybody's devices), _query never drops an empty list, yes-or-no filters say 'for no, give 0', POD and Changes corrected. Uncommitted. prove -lr t: sync 482, async 578 PASS, live skipped.
