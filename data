@@ -1,0 +1,15 @@
+---
+class: standard
+created: 2026-12-24T17:29:35Z
+id: 18
+priority: low
+status: backlog
+title: 'Field errors: count after the cut, equal names, very long names'
+updated: 2026-12-24T17:29:35Z
+---
+
+Left over from the review of k17.
+
+- "and N more" counts too few when the 2000 character limit cuts first: 30 fields with 300 characters each show 7 names and say "and 10 more".
+- Equal names (`a.b` and `a: {b}`, or two names equal after redaction) overwrite each other at random.
+- Time and memory for names still grow with the length of a prefix times the number of leaves: 15 s for a 164 kB body with a 100 kB key and 5000 leaves. Bounding it means cutting names in field_errors too: a decision for the maintainer.
