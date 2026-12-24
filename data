@@ -1,0 +1,17 @@
+---
+class: standard
+completed: 2026-12-24T16:42:04Z
+created: 2026-12-24T07:36:16Z
+id: 12
+priority: medium
+started: 2026-12-24T15:05:02Z
+status: done
+title: 'Lists: an undef filter and a missing pagination block'
+updated: 2026-12-24T16:42:04Z
+---
+
+list_bindings(flow => undef) lists all bindings, while flow => "" is refused: a filter that is given but undefined should be refused too. Check the other optional filters.
+
+A list answer without a pagination block ends after the first page without a sign. Decide between an error and following the page parameter until a page is empty, and do the same in Net::Async::Authentik.
+
+Built on branch nacht-2026-12-24 (both dists), uncommitted: undef filters are Error::Validation, a list answer without a pagination block is Error::API. prove -lr t: sync 466, async 563 PASS, live skipped. Open: empty strings in other filters still go out.
