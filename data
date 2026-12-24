@@ -1,0 +1,15 @@
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":16,"ts":"2026-12-24T16:06:28Z"}
+{"action":"handoff","agent":"www-authentik-worker","detail":"review","task_id":14,"ts":"2026-12-24T16:22:29Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":12,"ts":"2026-12-24T16:42:04Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":13,"ts":"2026-12-24T16:42:11Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":14,"ts":"2026-12-24T16:42:18Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":17,"ts":"2026-12-24T16:42:23Z"}
+{"action":"move","agent":"www-authentik-worker","detail":"in-progress","task_id":16,"ts":"2026-12-24T16:43:07Z"}
+{"action":"move","agent":"www-authentik-worker","detail":"in-progress","task_id":17,"ts":"2026-12-24T16:43:13Z"}
+{"action":"handoff","agent":"www-authentik-worker","detail":"review","task_id":17,"ts":"2026-12-24T16:54:37Z"}
+{"action":"handoff","agent":"www-authentik-worker","detail":"review","task_id":16,"ts":"2026-12-24T16:54:44Z"}
+{"action":"handoff","agent":"www-authentik-worker","detail":"review","task_id":16,"ts":"2026-12-24T17:21:11Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":17,"ts":"2026-12-24T17:21:17Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":16,"ts":"2026-12-24T17:29:20Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":17,"ts":"2026-12-24T17:29:28Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":18,"ts":"2026-12-24T17:29:35Z"}
